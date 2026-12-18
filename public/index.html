@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | College Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>College Attendance System</h2>
+        <div>
+            <a href="index.html">Login</a>
+            <a href="information.html">Information</a>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <section class="card">
+            <h1>Welcome Back</h1>
+            <p class="muted">Sign in to manage attendance</p>
+
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                       required placeholder="Enter your email">
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       required placeholder="Enter your password">
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="message" role="status"></p>
+
+            <p class="muted">
+                Learn about our system?
+                <a href="information.html">Click here</a>
+            </p>
+        </section>
+    </main>
+
+    <script src="/login.js"></script>
+</body>
+</html>

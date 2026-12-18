@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <!-- First Div: Website Name -->
+        <div class="nav-logo">
+            <h2>College Attendance System</h2>
+        </div>
+
+        <!-- Second Div: Menu Items -->
+        <div class="nav-menu">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="#studentFormCard">Add Student</a>
+            <a href="#attendanceFormCard">Attendance</a>
+            <a href="#studentsSection">Students</a>
+            <a href="#attendanceSection">Records</a>
+            <button id="logoutButton" class="secondary">Logout</button>
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <h1 id="welcome">Dashboard</h1>
+        <p id="notice" role="status"></p>
+
+        <!-- Add Student -->
+        <section id="studentFormCard" class="card">
+            <h2>Add Student</h2>
+
+            <form id="studentForm" class="grid-form">
+                <input id="studentId" placeholder="Student ID" required>
+                <input id="studentName" placeholder="Student name" required>
+                <input id="studentEmail" type="email" placeholder="Email" required>
+                <input id="className" placeholder="Class" required>
+                <input id="rollNumber" placeholder="Roll number" required>
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Mark Attendance -->
+        <section id="attendanceFormCard" class="card">
+            <h2>Mark Attendance</h2>
+
+            <form id="attendanceForm" class="grid-form">
+                <select id="attendanceStudentId" required>
+                    <option value="">Select student</option>
+                </select>
+
+                <input id="subject" placeholder="Subject" required>
+                <input id="date" type="date" required>
+
+                <select id="status" required>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                </select>
+
+                <button type="submit">Save Attendance</button>
+            </form>
+        </section>
+
+        <!-- Students Table -->
+        <section class="card" id="studentsSection">
+            <div class="section-heading">
+                <h2>Students</h2>
+                <button id="loadStudents" class="secondary">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Student ID</th>
+                            <th>Class</th>
+                            <th>Roll</th>
+                            <th>Database ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Attendance Records -->
+        <section class="card" id="attendanceSection">
+            <div class="section-heading">
+                <h2>Attendance Records</h2>
+                <button id="loadAttendance" class="secondary">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,608 @@
+
+/* =====================================================
+   COLLEGE ATTENDANCE MANAGEMENT SYSTEM
+   COMPLETE RESPONSIVE CSS
+   Login + Register + Information + Dashboard
+===================================================== */
+
+/* 1. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #101217;
+    --primary-dark: #1e40af;
+    --navy: #172554;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #eff6ff, #f1f5f9);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* 2. NAVIGATION BAR */
+
+.navbar,
+.topbar {
+    width: 100%;
+    min-height: 80px;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.15);
+}
+
+/* First div: Logo and Website Name */
+
+.nav-logo h2,
+.navbar h2,
+.topbar h2 {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Second div: Navigation Menu */
+
+.nav-menu,
+.navbar div {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-menu a,
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.navbar a:hover {
+    color: #bfdbfe;
+}
+
+.nav-menu a.active {
+    color: #bfdbfe;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+
+/* Logout Button */
+
+.topbar button,
+.nav-menu button {
+    background: white;
+    color: #1e40af;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    width: auto;
+}
+
+.topbar button:hover,
+.nav-menu button:hover {
+    background: #dbeafe;
+    color: #172554;
+}
+
+/* 3. MAIN CONTAINERS */
+
+.auth-container {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.info-container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+/* 4. HEADINGS */
+
+h1,
+h2,
+h3 {
+    color: var(--navy);
+    line-height: 1.3;
+}
+
+.container > h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* 5. CARDS */
+
+.card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 30px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.07);
+    transition: box-shadow 0.3s ease;
+    animation: fadeIn 0.5s ease;
+}
+
+.card:hover {
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 6. LOGIN AND REGISTER PAGES */
+
+.auth-container .card {
+    width: 100%;
+    max-width: 525px;
+    text-align: center;
+    padding: 45px;
+}
+
+.auth-container .card h1 {
+    font-size: 38px;
+    color: var(--navy);
+}
+
+#loginForm,
+#registerForm {
+    text-align: left;
+}
+
+/* 7. FORMS AND INPUTS */
+
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* 8. DASHBOARD GRID FORMS */
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.grid-form input,
+.grid-form select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* 9. BUTTONS */
+
+button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #2563eb, #1d4ed8);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(120deg, #1e40af, #172554);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.grid-form button,
+#loginForm button,
+#registerForm button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+}
+
+/* 10. SECONDARY BUTTONS */
+
+button.secondary {
+    background: #e2e8f0;
+    color: #1e40af;
+}
+
+button.secondary:hover {
+    background: #cbd5e1;
+    color: #172554;
+}
+
+/* 11. SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading button {
+    min-width: 100px;
+}
+
+/* 12. TABLE DESIGN */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: white;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: white;
+}
+
+td {
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 13. INFORMATION PAGE */
+
+.info-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+.info-card h1,
+.info-card h2 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.info-card p,
+.info-card li {
+    line-height: 1.8;
+}
+
+.info-card ul,
+.info-card ol {
+    padding-left: 25px;
+}
+
+.login-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* 14. STATUS MESSAGES */
+
+#message,
+#notice {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+#message:empty,
+#notice:empty {
+    display: none;
+}
+
+/* 15. LINKS */
+
+.card a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* 16. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--muted);
+}
+
+/* 17. TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+    .container {
+        width: 95%;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+}
+
+/* 18. MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navbar,
+    .topbar {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .nav-logo h2,
+    .navbar h2,
+    .topbar h2 {
+        font-size: 22px;
+    }
+
+    .nav-menu,
+    .navbar div {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 22px auto;
+    }
+
+    .grid-form {
+        grid-template-columns: 1fr;
+    }
+
+    .container > h1 {
+        font-size: 27px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+}
+
+/* 19. SMALL MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 20px 12px;
+    }
+
+    .auth-container .card {
+        padding: 28px 20px;
+    }
+
+    .auth-container .card h1 {
+        font-size: 29px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .muted {
+        font-size: 14px;
+    }
+
+    .nav-logo h2,
+    .navbar h2,
+    .topbar h2 {
+        font-size: 20px;
+    }
+
+    .nav-menu {
+        gap: 12px;
+    }
+
+    .nav-menu a {
+        font-size: 13px;
+    }
+
+    .topbar button {
+        width: 100%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .section-heading button {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+}
+
+/* 20. ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+}
+
+/* 21. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
